@@ -1,0 +1,11 @@
+{
+  "name": "weather-classifier-server",
+  "version": "1.0.0",
+  "description": "A simple Node.js server to serve the client-side weather classifier HTML file.",
+  "main": "http_server.js",
+  "scripts": {
+    "start": "node http_server.js"
+  },
+  "author": "",
+  "license": "ISC"
+}

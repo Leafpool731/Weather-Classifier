@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modular Weather Classifier</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+    </head>
+<body class="app-shell">
+    <nav class="mobile-status-bar">
+        <div class="status-time" id="status-clock">--:--</div>
+    </nav>
+    <div class="main-container rounded-xl">
+        <header class="text-center">
+            <div id="sky-icon" aria-hidden="true"></div>
+            <h1 class="text-3xl font-extrabold text-gray-800">Atmospheric Classifier</h1>
+            <p class="text-sm text-gray-500 mt-1">Retrieve and classify current weather conditions based on location.</p>
+        </header>
+
+        <div id="input-card" class="p-6 bg-gray-50 rounded-lg shadow-inner mb-6">
+            <h2 class="text-xl font-semibold text-gray-700 mb-4">Enter Coordinates</h2>
+            <div class="input-row">
+                <div class="input-field flex flex-col">
+                    <label for="latitude" class="text-sm font-medium text-gray-600 mb-1">Latitude (e.g., 40.71)</label>
+                    <input type="number" id="latitude" class="p-2 border border-gray-300 rounded-lg focus:ring-teal-500 focus:border-teal-500" value="40.7128" step="0.0001" placeholder="e.g., 40.71">
+                </div>
+                <div class="input-field flex flex-col">
+                    <label for="longitude" class="text-sm font-medium text-gray-600 mb-1">Longitude (e.g., -74.00)</label>
+                    <input type="number" id="longitude" class="p-2 border border-gray-300 rounded-lg focus:ring-teal-500 focus:border-teal-500" value="-74.0060" step="0.0001" placeholder="e.g., -74.00">
+                </div>
+                <div class="input-field flex flex-col justify-center">
+                    <button id="fetch-button" class="w-full h-11 px-4 text-white font-semibold bg-teal-600 rounded-lg hover:bg-teal-700 transition duration-150 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center" disabled>
+                        <span id="button-text">Get Classification</span>
+                        <div id="loading-spinner" class="spinner"></div> 
+                    </button>
+                </div>
+            </div>
+            <p id="error-message" class="text-red-500 text-sm mt-3"></p>
+        </div>
+
+        <div id="results-card" class="p-6" hidden>
+            <div class="results-header flex justify-between items-center mb-4 border-b pb-2">
+                <h2 class="text-xl font-semibold text-gray-700">
+                    Classification Results for 
+                    <span id="location-name" class="text-teal-600">...</span>
+                </h2>
+                <p id="current-time" class="text-sm text-gray-500 font-mono"></p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                
+                <div id="temp-result" class="temp-box result-box">
+                    <span class="metric-icon" aria-hidden="true">🌡️</span>
+                    <p class="text-xs font-bold uppercase text-gray-400 mb-1">Temperature</p>
+                    <p id="temp-classification" class="text-3xl font-extrabold my-2">...</p>
+                    <p id="temp-value" class="text-sm text-gray-500 font-mono">Value: --</p>
+                </div>
+
+                <div id="cloud-result" class="cloud-box result-box">
+                    <span class="metric-icon" aria-hidden="true">☁️</span>
+                    <p class="text-xs font-bold uppercase text-gray-400 mb-1">Cloud Cover</p>
+                    <p id="cloud-classification" class="text-3xl font-extrabold my-2">...</p>
+                    <p id="cloud-value" class="text-sm text-gray-500 font-mono">Value: --</p>
+                </div>
+
+                <div id="wind-result" class="wind-box result-box">
+                    <span class="metric-icon" aria-hidden="true">🌬️</span>
+                    <p class="text-xs font-bold uppercase text-gray-400 mb-1">Wind Behavior</p>
+                    <p id="wind-classification" class="text-3xl font-extrabold my-2">...</p>
+                    <p id="wind-value" class="text-sm text-gray-500 font-mono">Speeds: --</p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <script src="weather_classifier.js" defer></script> 
+</body>
+</html>
